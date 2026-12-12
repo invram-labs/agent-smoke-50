@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-smoke-50"
+version = "0.1.0"
+description = "Deterministic 50-prompt coding agent smoke benchmark for any OpenAI- or Anthropic-compatible LLM server (zero dependencies)"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+agent-smoke-50 = "agent_smoke_50.suite:main"
+
+[tool.setuptools.packages.find]
+include = ["agent_smoke_50*"]

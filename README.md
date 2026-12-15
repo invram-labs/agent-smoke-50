@@ -1,6 +1,6 @@
 # `agent-smoke-50` — Coding Agent Smoke Suite & Mid-Run Spec-Change Stress Test
 
-License: **Apache-2.0** | Runtime Dependencies: **None** (Python 3.9+ standard library only)
+License: **Apache-2.0** | Runtime Dependencies: **None** (Python 3.9+ standard library only) | Website: **[invram.ai](https://invram.ai)**
 
 A deterministic, zero-dependency benchmark repo with two standalone coding-agent gates:
 1. **`run_smoke50.py` (`agent-smoke-50`):** 50 deterministic coding-agent prompts testing whether a quantized or local model survives real agent loops without breaking JSON schemas, corrupting unified-diff whitespace, looping on stop tokens, or hallucinating repository facts.
@@ -25,7 +25,9 @@ Works identically against **any OpenAI-compatible (`/v1/chat/completions`) or An
 | Model / Build | `agent-smoke-50` Recount (`git apply --recount`) | `agent-smoke-50` Strict (`@@`) | Loop-Free | `run_midrun_stress.py` (`33K / 66K / 133K`) |
 | :--- | :---: | :---: | :---: | :---: |
 | `Qwen4-35B-A3B` (`BF16` Reference) | `47/50` (`94.0%`) | `46/50` (`92.0%`) | `50/50` | — |
-| [`InVRAM v1.1` (`12.01 GB`, 0 Engram)](https://huggingface.co/InVRAM-Labs/Qwen4-35B-A3B-Gauss8D-12GB-1M) | **`47/50` (`94.0%`)** | `44–45/50` (`88–90%`) | **`50/50`** (`56` med `<think>` tok) | **`20/21` (`95.2%`: `7/7`, `6/7`, `7/7`)** |
+| [`InVRAM v1.1.5 Full-Engram` (`11.98 GB` GPU + `0` VRAM Engram)](https://huggingface.co/InVRAM-Labs/Qwen4-35B-A3B-Gauss8D-12GB-1M) | **`50/50` (`100.0%`)** | **`50/50` (`100.0%`)** | **`50/50`** (`0` loops) | — |
+| [`InVRAM v1.1.5 Zero-Engram Flagship` (`11.97 GB`, 0 Engram)](https://huggingface.co/InVRAM-Labs/Qwen4-35B-A3B-Gauss8D-12GB-1M) | **`48/50` (`96.0%`)** | `45/50` (`90.0%`) | **`50/50`** | — |
+| `InVRAM v1.1` (`12.01 GB`, 0 Engram) | `47/50` (`94.0%`) | `44–45/50` (`88–90%`) | `50/50` (`56` med `<think>` tok) | **`20/21` (`95.2%`: `7/7`, `6/7`, `7/7`)** |
 | `InVRAM v1.0` *(legacy `--revision v1.0`)* | `46/50` (`92.0%`) | `45/50` (`90.0%`) | `50/50` | — |
 
 *(Raw JSON receipts live in [`InVRAM-Labs/Qwen4-35B-A3B-Gauss8D-12GB-1M/tree/main/receipts/v1.1`](https://huggingface.co/InVRAM-Labs/Qwen4-35B-A3B-Gauss8D-12GB-1M/tree/main/receipts/v1.1).)*

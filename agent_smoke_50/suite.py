@@ -1053,10 +1053,10 @@ def build_category_5_code_grounding() -> List[SmokePrompt]:
     )
     add(
         "grd_06_license_boundary",
-        "```markdown\n- `invram-gauss8d`: Apache-2.0 (minimal reader + spec)\n- `invram-run`: FSL-1.1-Apache-2.0 (compiled binary wheel)\n- `pro-studio`: Proprietary (commercial enterprise suite)\n```",
+        "```markdown\n- `invram-gauss8d`: Apache-2.0 (minimal reader + spec)\n- `invram-run`: Non-Converting Binary (compiled wheel)\n- `pro-studio`: Proprietary (commercial enterprise suite)\n```",
         "Under which license is `invram-run` distributed?",
-        lambda c: [] if "FSL-1.1" in c else [f"bad_license({c!r})"],
-        "FSL-1.1-Apache-2.0",
+        lambda c: [] if "Non-Converting" in c else [f"bad_license({c!r})"],
+        "Non-Converting Binary",
         "Exact license extraction across 3 items",
     )
     add(
